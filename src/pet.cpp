@@ -12,7 +12,7 @@ int main(){
     int width=300;
     int height=300;
     //system("swaymsg '[app_id=\"desktopPet\"] floating enable; resize set 150 150; border none'");//
-system(("swaymsg '[app_id=\"desktopPet\"] floating enable; resize set " + to_string(width) + " " + to_string(height) + "; border none'").c_str());
+    system(("swaymsg '[app_id=\"desktopPet\"] floating enable; resize set " + to_string(width) + " " + to_string(height) + "; border none'").c_str());
     cout<<"input display width"<<endl;
     int x; cin>>x;
     cout<<endl<<"input display height"<<endl;
