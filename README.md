@@ -1,3 +1,3 @@
 # sillyDesktopPet
 silly desktop pet using cpp
-dependencies: ncurses, notcurses
+dependencies: ncurses, notcurses, ffmpeg
