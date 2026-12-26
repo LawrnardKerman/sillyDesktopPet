@@ -62,7 +62,9 @@ int main() {
 
     random_device rd;
     mt19937 gen(rd());
-    uniform_int_distribution<int> walk(2, 5);
+    uniform_int_distribution<int> walk(30, 180);
+    uniform_int_distribution<int> sleepDurationGen(15, 60);
+    uniform_int_distribution<int> sleepGen(10, 30);
     uniform_int_distribution<int> walkLoc(0, maxX);
     Plane *plane = nc.get_stdplane();
     ncpp::Plane spritePlane(plane, plane->get_dim_y(), plane->get_dim_x(), 0, 0);    
@@ -78,6 +80,8 @@ int main() {
     auto lastWalk=steady_clock::now();
     auto lastPetStart=steady_clock::now();
     auto lastFeedStart=steady_clock::now();
+    auto lastSleep=steady_clock::now();
+    int sleepDuration;
     int walkAnim=0;
     int anim=1;
     int state=0; //0=idle 1=walk 2=pet 3=feed 4=sleep
@@ -110,6 +114,11 @@ int main() {
             lastFeedStart=steady_clock::now();
             walkTarget=walkLoc(gen);
         }
+        if(key=='s'&&state!=4){
+            state=4;
+            sleepDuration=sleepDurationGen(gen);
+            lastSleep=steady_clock::now();
+        }
         if(ni.id==NCKEY_BUTTON1){
             if(ni.evtype == NCTYPE_PRESS){
                 lmb=1;
@@ -128,18 +137,7 @@ int main() {
         unsigned rows = 0, cols = 0;
         plane->get_dim(&rows, &cols);
 
-        plane->putstr(0, 0, ("L: " + to_string(rows)).c_str());
-        plane->putstr(1, 0, ("C: " + to_string(cols)).c_str());
-        plane->putstr(2,0, (to_string(mouseX).c_str()));
-        plane->putstr(3,0, (to_string(mouseY).c_str()));
-        plane->putstr(4,0, (to_string(chrono::duration_cast<chrono::milliseconds>(current - lastIdleAnim).count()).c_str()));
-        plane->putstr(5,0, (to_string(anim).c_str()));
-
-        if (rows > 0 && cols > 0) {
-            plane->putstr(rows - 1, 0, "█");
-            plane->putstr(0, cols - 1, "█");
-            plane->putstr(rows - 1, cols - 1, "█");
-        }
+        
         if(duration_cast<milliseconds>(current - lastWalkAnim).count()>500){
             walkAnim++;
             walkAnim%=4;
@@ -154,9 +152,18 @@ int main() {
             spritePlane.erase();
 
         }
-        if(duration_cast<minutes>(current - lastWalk).count()>walk(gen)&&state==0){
+        if(duration_cast<seconds>(current - lastWalk).count()>walk(gen)&&state==0){
             state=1;
             walkTarget=walkLoc(gen);
+        }
+        if(duration_cast<minutes>(current - lastSleep).count()>sleepGen(gen)&&state==0){
+            state=4;
+            sleepDuration=sleepDurationGen(gen);
+            lastSleep=steady_clock::now();
+        }
+        if(duration_cast<minutes>(current - lastSleep).count()>sleepDuration&&state==4){
+            state=0;
+            lastSleep=steady_clock::now();
         }
         if(duration_cast<milliseconds>(current - lastPetStart).count()>3000&&state==2){
             state=0;
@@ -164,6 +171,7 @@ int main() {
         if(duration_cast<milliseconds>(current - lastFeedStart).count()>5000&&state==3){
             state=0;
         }
+        
         if(state==0){
             if(anim==0){
                 idle1.blit(&vopts);
@@ -183,6 +191,13 @@ int main() {
                 feed1.blit(&vopts);
             }else{
                 feed2.blit(&vopts);
+            }
+        }
+        if(state==4){
+            if(anim==0){
+                sleep1.blit(&vopts);
+            }else{
+                sleep2.blit(&vopts);
             }
         }
         if(state==1){
