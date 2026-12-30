@@ -15,10 +15,12 @@ cd ~
 git clone https://github.com/LawrnardKerman/sillyDesktopPet
 cd sillyDesktopPet/src
 g++ main.cpp -o main && g++ pet.cpp -o pet -lnotcurses -lnotcurses++ -lnotcurses-core
+cd ~/sillyDesktopPet
+mv pet.desktop ~/.local/share/applications
 ```
 and then just 
 ```
 ./main
 ```
+or open the pet application from you app launcher
 
-you can also put pet.desktop in ~/.local/share/applications
