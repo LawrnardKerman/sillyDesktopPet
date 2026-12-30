@@ -3,7 +3,7 @@ silly desktop pet using cpp
 dependencies: notcurses, ffmpeg
 </br>![Hackatime Badge](https://hackatime.hackclub.com/api/v1/badge/U0BE9UG7BAT/repo/LawrnardKerman/sillyDesktopPet)</br>
 ## controls:
-F to feed
+F to feed</br>
 Q to quit the program
 
 ### note: this only works with kitty and you have to use sway at the moment
