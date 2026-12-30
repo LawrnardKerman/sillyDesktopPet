@@ -101,10 +101,10 @@ int main() {
         if (key == 'q') {
             return 0;
         }
-        if(key=='p'&&state!=2){
-            state=2;
-            lastPetStart=steady_clock::now();
-        }
+        // if(key=='p'&&state!=2){
+        //     state=2;
+        //     lastPetStart=steady_clock::now();
+        // }
         if(key=='f'&&state!=3){
             state=3;
             lastFeedStart=steady_clock::now();
