@@ -1,6 +1,6 @@
 # sillyDesktopPet
 silly desktop pet using cpp
-dependencies: notcurses, ffmpeg
+dependencies: notcurses
 </br>![Hackatime Badge](https://hackatime.hackclub.com/api/v1/badge/U0BE9UG7BAT/repo/LawrnardKerman/sillyDesktopPet)</br>
 ## controls:
 F to feed</br>
