@@ -8,7 +8,7 @@ Q to quit the program
 
 ### note: this only works with kitty and you have to use sway at the moment
 
-you can either compile from source or just use the already compiled files
+you can either compile from source or just use the already compiled files</br>
 compile from source:
 ``` 
 cd ~
