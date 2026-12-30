@@ -1,4 +1,24 @@
 # sillyDesktopPet
 silly desktop pet using cpp
 dependencies: notcurses, ffmpeg
-</br>![Hackatime Badge](https://hackatime.hackclub.com/api/v1/badge/U0BE9UG7BAT/repo/LawrnardKerman/sillyDesktopPet)
+</br>![Hackatime Badge](https://hackatime.hackclub.com/api/v1/badge/U0BE9UG7BAT/repo/LawrnardKerman/sillyDesktopPet)</br>
+## controls:
+F to feed
+Q to quit the program
+
+### note: this only works with kitty and you have to use sway at the moment
+
+you can either compile from source or just use the already compiled files
+compile from source:
+``` 
+cd ~
+git clone https://github.com/LawrnardKerman/sillyDesktopPet
+cd sillyDesktopPet/src
+g++ main.cpp -o main && g++ pet.cpp -o pet -lnotcurses -lnotcurses++ -lnotcurses-core
+```
+and then just 
+```
+./main
+```
+
+you can also put pet.desktop in ~/.local/share/applications
