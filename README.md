@@ -18,9 +18,14 @@ g++ main.cpp -o main && g++ pet.cpp -o pet -lnotcurses -lnotcurses++ -lnotcurses
 cd ~/sillyDesktopPet
 mv pet.desktop ~/.local/share/applications
 ```
-and then just 
+
+if you're not compiling form source:
 ```
-./main
+cd ~
+git clone https://github.com/LawrnardKerman/sillyDesktopPet
+cd ~/sillyDesktopPet
+mv pet.desktop ~/.local/share/applications
 ```
-or open the pet application from you app launcher
+
+and then open the pet application from you app launcher
 
