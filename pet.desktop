@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=pet
+Exec=sh -c 'cd "$HOME/sillyDesktopPet/src" && exec ./main'
+#Icon=
+Type=Application
+Terminal=$TERM
+Categories=Games;
