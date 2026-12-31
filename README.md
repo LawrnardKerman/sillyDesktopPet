@@ -2,6 +2,8 @@
 silly desktop pet using cpp
 dependencies: notcurses
 </br>![Hackatime Badge](https://hackatime.hackclub.com/api/v1/badge/U0BE9UG7BAT/repo/LawrnardKerman/sillyDesktopPet)</br>
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ab9b7fc8-0953-4efc-a9e6-1e96b2cf8640" />
+
 ## controls:
 F to feed</br>
 Q to quit the program
