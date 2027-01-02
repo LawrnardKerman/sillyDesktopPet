@@ -8,9 +8,16 @@ dependencies: notcurses
 F to feed</br>
 Q to quit the program
 
-### note: this only works with kitty and you have to use sway at the moment
+### note: this only works with kitty and you have to use sway at the moment, I've only tested it on Arch
 
 you can either compile from source or just use the already compiled files</br>
+if you're not compiling form source:
+```
+cd ~
+git clone https://github.com/LawrnardKerman/sillyDesktopPet
+cd ~/sillyDesktopPet
+mv pet.desktop ~/.local/share/applications
+```
 compile from source:
 ``` 
 cd ~
@@ -21,13 +28,13 @@ cd ~/sillyDesktopPet
 mv pet.desktop ~/.local/share/applications
 ```
 
-if you're not compiling form source:
-```
-cd ~
-git clone https://github.com/LawrnardKerman/sillyDesktopPet
-cd ~/sillyDesktopPet
-mv pet.desktop ~/.local/share/applications
-```
 
 and then open the pet application from you app launcher
+## AI Disclosure
+Gemini was used to help with notcurses
+
+
+<img width="439" height="277" alt="image" src="https://github.com/user-attachments/assets/afded2e2-48af-4a13-a430-2005075c58a1" />
+<img width="397" height="435" alt="image" src="https://github.com/user-attachments/assets/686ad7cf-6c1f-4bf1-9ce4-f6c54c78fbf0" />
+<img width="430" height="453" alt="image" src="https://github.com/user-attachments/assets/ecc9b998-219f-4b9a-a350-8d5513abba89" />
 
